@@ -1,0 +1,27 @@
+name: Validate Axis cask
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap and audit the official cask
+        run: |
+          brew tap Jedward23/axis
+          brew audit --cask --strict Jedward23/axis/axis
+      - name: Install and verify Axis
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install --cask Jedward23/axis/axis
+          test -d /Applications/Axis.app
+          codesign --verify --deep --strict --verbose=2 /Applications/Axis.app
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' /Applications/Axis.app/Contents/Info.plist)" = so.tryaxis.app.mac
