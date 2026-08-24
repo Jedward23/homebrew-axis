@@ -1,8 +1,11 @@
+# Axis source: d6ef62da53aa37f20e948dc4d7d147afeae81e0e
+# Axis producer run: 32729153578
+# Axis approval attestation: b8af12835392ed3921116b51ccc84892ed5c6efe48ce09f5b38655d450becb8a
 cask "axis" do
   arch arm: "arm64"
 
-  version "1.0.0"
-  sha256 arm: "06cb7f317f7587dc83acceb27f3025c928867cc4e876f42bd260957d6fac06b6"
+  version "1.0.8"
+  sha256 arm: "94bff12208395d2fe09b3713b766377bff96f7ef78291a7b61dcbbe7d5173a51"
 
   url "https://github.com/Jedward23/tryaxis.so/releases/download/macos-v#{version}/Axis-#{version}-macOS.dmg",
       verified: "github.com/Jedward23/tryaxis.so/"
